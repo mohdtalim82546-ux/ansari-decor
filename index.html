@@ -1,0 +1,1884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Ansari Decor - Ansari Interior & Furniture Work</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <style>
+    :root {
+      --primary-blue: #0756A5;
+      --deep-navy: #06162D;
+      --luxury-gold: #D4AF37;
+      --gold-light: #F3E5AB;
+      --silver: #CBD5E1;
+      --accent-blue: #1685E8;
+      --white: #FFFFFF;
+
+      --bg-color: #F4F6FA;
+      --surface-color: #FFFFFF;
+      --card-bg: #FFFFFF;
+      --card-border: rgba(212, 175, 55, 0.25);
+      --subtle-border: #E2E8F0;
+      --text-primary: #0B192C;
+      --text-secondary: #475569;
+      --header-bg: rgba(6, 22, 45, 0.95);
+      --nav-bar-bg: rgba(255, 255, 255, 0.96);
+      --pill-bg: #EEF2F6;
+      --shadow: 0 8px 24px -4px rgba(6, 22, 45, 0.08);
+      --shadow-hover: 0 18px 36px -6px rgba(6, 22, 45, 0.16);
+    }
+
+    [data-theme="dark"] {
+      --bg-color: #051021;
+      --surface-color: #0A1D3A;
+      --card-bg: #0D2549;
+      --card-border: rgba(212, 175, 55, 0.35);
+      --subtle-border: #1E3A63;
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --header-bg: rgba(4, 14, 30, 0.95);
+      --nav-bar-bg: rgba(10, 29, 58, 0.96);
+      --pill-bg: #112E58;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      --shadow-hover: 0 20px 42px rgba(0, 0, 0, 0.65);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      transition: background-color 0.3s ease, color 0.3s ease;
+      line-height: 1.55;
+      padding-bottom: 84px; /* Space for Bottom App Navigation */
+      overflow-x: hidden;
+    }
+
+    .serif-heading {
+      font-family: 'Cormorant Garamond', 'Noto Sans Devanagari', serif;
+      letter-spacing: 0.3px;
+    }
+
+    /* Splash Screen */
+    #splash-screen {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #0D2B54 0%, #040E1E 100%);
+      color: var(--white);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+    #splash-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+    .splash-logo {
+      width: 92px;
+      height: 92px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, #D4AF37 0%, #F3E5AB 50%, #B48A1E 100%);
+      color: #06162D;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.7rem;
+      font-weight: 700;
+      box-shadow: 0 15px 40px rgba(212, 175, 55, 0.35);
+      margin-bottom: 18px;
+      animation: floatLogo 2s ease-in-out infinite;
+    }
+    @keyframes floatLogo {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-6px) scale(1.03); }
+    }
+
+    /* App Top Header */
+    header {
+      background-color: var(--header-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: #FFFFFF;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.2);
+    }
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, #D4AF37, #F3E5AB);
+      color: #06162D;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 1.35rem;
+      box-shadow: 0 4px 10px rgba(212, 175, 55, 0.3);
+    }
+    .brand-text h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      line-height: 1.1;
+    }
+    .brand-text span {
+      font-size: 0.72rem;
+      color: var(--gold-light);
+      display: block;
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      color: #FFFFFF;
+      padding: 7px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+    .icon-btn:hover {
+      background: rgba(212, 175, 55, 0.22);
+      border-color: var(--luxury-gold);
+    }
+
+    /* App Page Views (Tab Sections) */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 18px 16px 30px;
+    }
+    .app-view {
+      display: none;
+      animation: fadeSlide 0.28s ease;
+    }
+    .app-view.active {
+      display: block;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, #06162D 0%, #0B2C59 60%, #074182 100%);
+      border-radius: 22px;
+      padding: 34px 28px;
+      color: #FFFFFF;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 26px;
+      box-shadow: 0 16px 40px rgba(6, 22, 45, 0.22);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(212, 175, 55, 0.16);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: var(--gold-light);
+      padding: 5px 12px;
+      border-radius: 30px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      margin-bottom: 12px;
+    }
+    .hero h2 {
+      font-family: 'Cormorant Garamond', 'Noto Sans Devanagari', serif;
+      font-size: 2.3rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      line-height: 1.18;
+    }
+    .hero p {
+      color: #CBD5E1;
+      margin-bottom: 22px;
+      font-size: 0.94rem;
+    }
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .hero-img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 2px solid rgba(212, 175, 55, 0.5);
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 11px 18px;
+      border-radius: 11px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-gold {
+      background: linear-gradient(135deg, #D4AF37 0%, #E8C967 100%);
+      color: #06162D;
+      font-weight: 700;
+    }
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #25D366 0%, #1EBE5D 100%);
+      color: #FFFFFF;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #0756A5 0%, #1685E8 100%);
+      color: #FFFFFF;
+    }
+    .btn-danger {
+      background: #DC2626;
+      color: #FFFFFF;
+    }
+    .btn-sm {
+      padding: 9px 11px;
+      font-size: 0.82rem;
+      justify-content: center;
+      border-radius: 9px;
+    }
+
+    /* Section Header */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .section-header h3 {
+      font-family: 'Cormorant Garamond', 'Noto Sans Devanagari', serif;
+      font-size: 1.7rem;
+      font-weight: 700;
+      position: relative;
+    }
+    .section-header h3::after {
+      content: "";
+      display: block;
+      width: 42px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--luxury-gold), transparent);
+      margin-top: 3px;
+      border-radius: 2px;
+    }
+    .see-all-link {
+      color: var(--accent-blue);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* App Home Category Quick Grid */
+    .quick-cat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .quick-cat-card {
+      background: var(--surface-color);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 14px 10px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .quick-cat-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--luxury-gold);
+    }
+    .quick-cat-icon {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 8px;
+      border-radius: 12px;
+      background: rgba(212, 175, 55, 0.14);
+      color: #B48A1E;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+    [data-theme="dark"] .quick-cat-icon {
+      color: var(--luxury-gold);
+    }
+    .quick-cat-card span {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    /* Dedicated Categories Tab Grid */
+    .full-cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .full-cat-card {
+      background: var(--surface-color);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease;
+    }
+    .full-cat-card:hover {
+      transform: translateY(-4px);
+    }
+    .full-cat-card img {
+      width: 100%;
+      height: 115px;
+      object-fit: cover;
+    }
+    .full-cat-info {
+      padding: 12px;
+      text-align: center;
+    }
+    .full-cat-info h4 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .full-cat-info small {
+      color: var(--accent-blue);
+      font-weight: 600;
+      font-size: 0.76rem;
+    }
+
+    /* Category Filter Pills (in Catalogue View) */
+    .categories-scroll {
+      display: flex;
+      gap: 9px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 18px;
+      scrollbar-width: none;
+    }
+    .categories-scroll::-webkit-scrollbar { display: none; }
+    .cat-pill {
+      padding: 8px 16px;
+      border-radius: 25px;
+      background: var(--surface-color);
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 0.84rem;
+      white-space: nowrap;
+      cursor: pointer;
+      border: 1px solid var(--subtle-border);
+      transition: all 0.2s ease;
+    }
+    .cat-pill.active {
+      background: linear-gradient(135deg, #06162D 0%, #0B2C59 100%);
+      color: var(--gold-light);
+      border-color: var(--luxury-gold);
+    }
+
+    /* Search & Filter Bar */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+      background: var(--surface-color);
+      padding: 14px;
+      border-radius: 16px;
+      border: 1px solid var(--card-border);
+      box-shadow: var(--shadow);
+    }
+    .search-box {
+      flex: 1;
+      min-width: 210px;
+      position: relative;
+    }
+    .search-box i {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-secondary);
+    }
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px 10px 38px;
+      border-radius: 10px;
+      border: 1px solid var(--subtle-border);
+      background: var(--bg-color);
+      color: var(--text-primary);
+      font-size: 0.92rem;
+      outline: none;
+    }
+    .select-box {
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--subtle-border);
+      background: var(--bg-color);
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      min-width: 170px;
+      outline: none;
+    }
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+    .product-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+    .card-img-wrap {
+      position: relative;
+      height: 205px;
+      background: #1e293b;
+      overflow: hidden;
+    }
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .product-card:hover .card-img-wrap img {
+      transform: scale(1.05);
+    }
+    .badge-featured {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: linear-gradient(135deg, #D4AF37, #F3E5AB);
+      color: #06162D;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 7px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+    }
+    .badge-stock {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 7px;
+    }
+    .stock-available { background: rgba(220, 252, 231, 0.95); color: #166534; }
+    .stock-out { background: rgba(254, 226, 226, 0.95); color: #991B1B; }
+    .stock-contact { background: rgba(254, 243, 199, 0.95); color: #92400E; }
+
+    .card-body {
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-cat {
+      font-size: 0.72rem;
+      color: #B48A1E;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    [data-theme="dark"] .card-cat { color: var(--luxury-gold); }
+    .card-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+    .card-price {
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: var(--primary-blue);
+      margin-top: auto;
+      margin-bottom: 14px;
+    }
+    [data-theme="dark"] .card-price { color: #60A5FA; }
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* Custom Order & Interior Work Cards */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .service-card {
+      background: var(--surface-color);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .service-card i {
+      font-size: 1.8rem;
+      color: #B48A1E;
+      margin-bottom: 12px;
+    }
+    [data-theme="dark"] .service-card i { color: var(--luxury-gold); }
+    .service-card h4 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .service-card p {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    /* Business Contact Card */
+    .business-card {
+      background: var(--surface-color);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .business-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 6px;
+      height: 100%;
+      background: linear-gradient(180deg, #D4AF37, #0756A5);
+    }
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .info-icon-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(212, 175, 55, 0.14);
+      color: #B48A1E;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+    [data-theme="dark"] .info-icon-box { color: var(--luxury-gold); }
+
+    /* BOTTOM APP NAVIGATION BAR (Mobile + Desktop Dock) */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--nav-bar-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--card-border);
+      box-shadow: 0 -6px 24px rgba(6, 22, 45, 0.1);
+      z-index: 950;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+    }
+    .nav-tab {
+      flex: 1;
+      max-width: 110px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      cursor: pointer;
+      padding: 6px 4px;
+      border-radius: 12px;
+      transition: all 0.2s ease;
+    }
+    .nav-tab i {
+      font-size: 1.22rem;
+      transition: transform 0.2s ease;
+    }
+    .nav-tab span {
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .nav-tab.active {
+      color: var(--primary-blue);
+      background: rgba(212, 175, 55, 0.14);
+    }
+    [data-theme="dark"] .nav-tab.active {
+      color: var(--luxury-gold);
+      background: rgba(212, 175, 55, 0.15);
+    }
+    .nav-tab.active i {
+      transform: translateY(-2px);
+    }
+
+    /* Modals */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 14, 30, 0.8);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1100;
+      padding: 16px;
+      backdrop-filter: blur(6px);
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: var(--surface-color);
+      color: var(--text-primary);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      max-width: 640px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 24px;
+      position: relative;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+    }
+    .close-modal {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: var(--pill-bg);
+      color: var(--text-primary);
+      border: 1px solid var(--subtle-border);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    /* Forms */
+    .form-group { margin-bottom: 13px; }
+    .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--subtle-border);
+      background: var(--bg-color);
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    @media (max-width: 768px) {
+      .hero, .business-card {
+        grid-template-columns: 1fr;
+        padding: 24px 20px;
+      }
+      .hero h2 { font-size: 1.85rem; }
+      .quick-cat-grid { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+      .quick-cat-card { padding: 10px 6px; }
+      .quick-cat-card span { font-size: 0.72rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SPLASH SCREEN -->
+  <div id="splash-screen">
+    <div class="splash-logo">AD</div>
+    <h1 class="serif-heading" style="letter-spacing: 3px; font-size: 2.1rem; color: #FFFFFF;">ANSARI DECOR</h1>
+    <p style="color: #F3E5AB; margin-top: 6px; font-size: 0.92rem;">Ansari Interior & Furniture Work</p>
+  </div>
+
+  <!-- TOP APP HEADER -->
+  <header>
+    <div class="nav-container">
+      <div class="brand" onclick="switchTab('home')">
+        <div class="brand-icon">AD</div>
+        <div class="brand-text">
+          <h1>Ansari Decor</h1>
+          <span>Ansari Interior & Furniture Work</span>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <button class="icon-btn" onclick="toggleLanguage()" id="lang-btn">
+          <i class="fa-solid fa-language"></i> <span id="lang-label">हिंदी</span>
+        </button>
+        <button class="icon-btn" onclick="toggleTheme()" id="theme-btn" title="Theme">
+          <i class="fa-solid fa-moon" id="theme-icon"></i>
+        </button>
+        <button class="icon-btn" onclick="openAdminModal()">
+          <i class="fa-solid fa-user-circle"></i> <span data-en="Account / Admin" data-hi="अकाउंट / एडमिन">Account / Admin</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== TAB 1: HOME VIEW ==================== -->
+    <div id="view-home" class="app-view active">
+      <!-- Hero Banner -->
+      <section class="hero">
+        <div>
+          <span class="hero-badge">
+            <i class="fa-solid fa-crown"></i>
+            <span data-en="ROYAL FURNITURE & INTERIORS" data-hi="रॉयल फर्नीचर और इंटीरियर">ROYAL FURNITURE & INTERIORS</span>
+          </span>
+          <h2 data-en="Luxury Furniture Crafted for Your Dream Home" data-hi="आपके सपनों के घर के लिए शाही फर्नीचर">Luxury Furniture Crafted for Your Dream Home</h2>
+          <p data-en="Explore 100% seasoned teakwood sofas, hydraulic beds, modular kitchens, wardrobes, and custom interior work by Ansari Decor."
+             data-hi="अंसारी डेकोर द्वारा निर्मित सागौन सोफा सेट, हाइड्रोलिक बेड, मॉड्यूलर किचन, अलमारी और कस्टम इंटीरियर वर्क देखें।">
+            Explore 100% seasoned teakwood sofas, hydraulic beds, modular kitchens, wardrobes, and custom interior work by Ansari Decor.
+          </p>
+          <div class="hero-btns">
+            <button onclick="switchTab('catalogue')" class="btn btn-gold">
+              <i class="fa-solid fa-store"></i> <span data-en="Browse All Items" data-hi="सभी आइटम्स देखें">Browse All Items</span>
+            </button>
+            <button onclick="openGeneralWhatsApp()" class="btn btn-whatsapp">
+              <i class="fa-brands fa-whatsapp"></i> <span data-en="WhatsApp Us" data-hi="व्हाट्सएप करें">WhatsApp Us</span>
+            </button>
+          </div>
+        </div>
+        <div>
+          <img class="hero-img" src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=85" alt="Luxury Interior">
+        </div>
+      </section>
+
+      <!-- Quick Category Shortcuts -->
+      <div class="section-header">
+        <h3 data-en="Shop by Category" data-hi="श्रेणी के अनुसार चुनें">Shop by Category</h3>
+        <span class="see-all-link" onclick="switchTab('categories')">
+          <span data-en="See All" data-hi="सभी देखें">See All</span> <i class="fa-solid fa-chevron-right"></i>
+        </span>
+      </div>
+      <div class="quick-cat-grid" id="home-quick-cats">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Featured / Popular Items Section -->
+      <div class="section-header">
+        <h3 data-en="Featured Collection" data-hi="खास कलेक्शन">Featured Collection</h3>
+        <span class="see-all-link" onclick="switchTab('catalogue')">
+          <span data-en="View Full Store" data-hi="पूरा स्टोर देखें">View Full Store</span> <i class="fa-solid fa-chevron-right"></i>
+        </span>
+      </div>
+      <div class="product-grid" id="home-featured-grid">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+
+    <!-- ==================== TAB 2: CATEGORIES VIEW ==================== -->
+    <div id="view-categories" class="app-view">
+      <div class="section-header">
+        <h3 data-en="All Furniture & Interior Categories" data-hi="सभी फर्नीचर और इंटीरियर श्रेणियाँ">All Furniture & Interior Categories</h3>
+      </div>
+      <p style="color: var(--text-secondary); margin-bottom: 18px; font-size: 0.92rem;"
+         data-en="Tap any category below to view all available designs and prices."
+         data-hi="डिज़ाइन और कीमत देखने के लिए नीचे किसी भी श्रेणी पर क्लिक करें।">
+        Tap any category below to view all available designs and prices.
+      </p>
+      <div class="full-cat-grid" id="full-category-cards">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+
+    <!-- ==================== TAB 3: CATALOGUE / STORE VIEW ==================== -->
+    <div id="view-catalogue" class="app-view">
+      <div class="section-header">
+        <h3 data-en="Complete Furniture Catalogue" data-hi="संपूर्ण फर्नीचर कैटलॉग">Complete Furniture Catalogue</h3>
+      </div>
+
+      <!-- Category Horizontal Pills -->
+      <div class="categories-scroll" id="category-list">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Search & Sort Controls -->
+      <div class="controls-bar">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="search-input" onkeyup="renderProducts()" placeholder="Search sofa, bed, kitchen, door..." />
+        </div>
+        <select class="select-box" id="sort-select" onchange="renderProducts()">
+          <option value="newest" data-en="Sort: Newest" data-hi="क्रम: नवीनतम">Sort: Newest</option>
+          <option value="price-low" data-en="Price: Low to High" data-hi="कीमत: कम से ज्यादा">Price: Low to High</option>
+          <option value="price-high" data-en="Price: High to Low" data-hi="कीमत: ज्यादा से कम">Price: High to Low</option>
+          <option value="featured" data-en="Featured Only" data-hi="केवल चुनिंदा आइटम्स">Featured Only</option>
+        </select>
+      </div>
+
+      <!-- All Products Grid -->
+      <div class="product-grid" id="product-grid">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+
+    <!-- ==================== TAB 4: INTERIOR & CUSTOM ORDER VIEW ==================== -->
+    <div id="view-custom" class="app-view">
+      <div class="section-header">
+        <h3 data-en="Interior Work & Custom Orders" data-hi="इंटीरियर वर्क और कस्टम ऑर्डर">Interior Work & Custom Orders</h3>
+      </div>
+      <p style="color: var(--text-secondary); margin-bottom: 20px; font-size: 0.94rem;"
+         data-en="Want furniture built to your exact room measurements, wood choice, or budget? Send us your requirement directly on WhatsApp."
+         data-hi="क्या आप अपने कमरे के साइज, पसंद की लकड़ी या बजट के अनुसार फर्नीचर बनवाना चाहते हैं? सीधे व्हाट्सएप पर अपनी रिक्वायरमेंट भेजें।">
+        Want furniture built to your exact room measurements, wood choice, or budget? Send us your requirement directly on WhatsApp.
+      </p>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <i class="fa-solid fa-kitchen-set"></i>
+          <h4 data-en="Modular Kitchen & Wardrobes" data-hi="मॉड्यूलर किचन और अलमारी">Modular Kitchen & Wardrobes</h4>
+          <p data-en="Complete site measurement, 3D layout planning, waterproof BWP ply, and soft-close fittings."
+             data-hi="साइट की नाप, 3D लेआउट, वॉटरप्रूफ प्लाई और सॉफ्ट-क्लोज फिटिंग के साथ।">
+            Complete site measurement, 3D layout planning, waterproof BWP ply, and soft-close fittings.
+          </p>
+        </div>
+        <div class="service-card">
+          <i class="fa-solid fa-layer-group"></i>
+          <h4 data-en="False Ceiling & Wall Paneling" data-hi="फाल्स सीलिंग और वॉल पैनलिंग">False Ceiling & Wall Paneling</h4>
+          <p data-en="Modern POP/Gypsum ceiling designs, WPC louvers, and luxury TV background wall panels."
+             data-hi="मॉडर्न फाल्स सीलिंग डिज़ाइन, WPC लूवर्स और लक्ज़री टीवी वॉल पैनलिंग।">
+            Modern POP/Gypsum ceiling designs, WPC louvers, and luxury TV background wall panels.
+          </p>
+        </div>
+        <div class="service-card">
+          <i class="fa-solid fa-door-open"></i>
+          <h4 data-en="Teakwood Doors & Windows" data-hi="सागौन के दरवाजे और खिड़कियाँ">Teakwood Doors & Windows</h4>
+          <p data-en="Heavy-duty carved main doors, flush doors, and seasoned wooden frames with melamine polish."
+             data-hi="मजबूत नक्काशीदार मेन डोर, फ्लश डोर और मेलामाइन पॉलिश के साथ लकड़ी की चौखट।">
+            Heavy-duty carved main doors, flush doors, and seasoned wooden frames with melamine polish.
+          </p>
+        </div>
+      </div>
+
+      <!-- Custom Enquiry Form -->
+      <div style="background: var(--surface-color); border: 1px solid var(--card-border); border-radius: 20px; padding: 24px; box-shadow: var(--shadow);">
+        <h4 class="serif-heading" style="font-size: 1.5rem; margin-bottom: 14px;" data-en="Send Custom Furniture / Interior Enquiry" data-hi="कस्टम फर्नीचर / इंटीरियर की पूछताछ भेजें">Send Custom Furniture / Interior Enquiry</h4>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div class="form-group">
+            <label data-en="Your Name" data-hi="आपका नाम">Your Name</label>
+            <input type="text" id="cust-name" placeholder="e.g., Rahul Verma">
+          </div>
+          <div class="form-group">
+            <label data-en="Work Category" data-hi="काम की श्रेणी">Work Category</label>
+            <select id="cust-type">
+              <option value="Full Home Interior">Full Home Interior</option>
+              <option value="Modular Kitchen">Modular Kitchen</option>
+              <option value="Custom Sofa / Bed">Custom Sofa / Bed</option>
+              <option value="Wardrobe / TV Unit">Wardrobe / TV Unit</option>
+              <option value="Doors / Windows / Woodwork">Doors / Windows / Woodwork</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label data-en="Size, Design & Budget Details" data-hi="साइज, डिज़ाइन और बजट की जानकारी">Size, Design & Budget Details</label>
+          <textarea id="cust-details" rows="3" placeholder="Write room size, wood preference, or any specific design details..."></textarea>
+        </div>
+        <button onclick="sendCustomEnquiry()" class="btn btn-whatsapp" style="width: 100%; justify-content: center; font-size: 1rem;">
+          <i class="fa-brands fa-whatsapp"></i> <span data-en="Send Enquiry on WhatsApp" data-hi="व्हाट्सएप पर भेजें">Send Enquiry on WhatsApp</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 5: CONTACT & STORE LOCATION VIEW ==================== -->
+    <div id="view-contact" class="app-view">
+      <div class="section-header">
+        <h3 data-en="Showroom & Contact Details" data-hi="शोरूम और संपर्क जानकारी">Showroom & Contact Details</h3>
+      </div>
+
+      <section class="business-card">
+        <div>
+          <span style="display:inline-block; font-size:0.74rem; font-weight:700; letter-spacing:1px; color:#B48A1E; text-transform:uppercase; margin-bottom:4px;" data-en="VERIFIED BUSINESS" data-hi="आधिकारिक स्टोर">VERIFIED BUSINESS</span>
+          <h4 class="serif-heading" style="font-size: 1.7rem; margin-bottom: 18px;">Ansari Interior & Furniture Work</h4>
+          
+          <div class="info-item">
+            <div class="info-icon-box"><i class="fa-solid fa-user-tie"></i></div>
+            <div>
+              <strong data-en="Proprietor:" data-hi="मालिक:">Proprietor:</strong><br>
+              <span style="color: var(--text-secondary); font-weight: 600;">Sageer Ahmad</span>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-icon-box"><i class="fa-brands fa-whatsapp"></i></div>
+            <div>
+              <strong>WhatsApp & Direct Call:</strong><br>
+              <span style="color: var(--text-secondary); font-weight: 600;">+91 8577870070</span>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-icon-box"><i class="fa-solid fa-clock"></i></div>
+            <div>
+              <strong data-en="Working Hours:" data-hi="खुलने का समय:">Working Hours:</strong><br>
+              <span style="color: var(--text-secondary);">Mon – Sun: 10:00 AM – 8:30 PM</span>
+            </div>
+          </div>
+
+          <div class="info-item" style="margin-bottom: 0;">
+            <div class="info-icon-box"><i class="fa-solid fa-location-dot"></i></div>
+            <div>
+              <strong data-en="Google Maps Location:" data-hi="Google Maps लोकेशन:">Google Maps Location:</strong><br>
+              <a href="https://maps.app.goo.gl/ZTDE8Rvbm4ZsNpEd8" target="_blank" rel="noopener noreferrer" style="color: var(--accent-blue); font-weight: 700; text-decoration: none;">
+                <span data-en="Open Exact Location in Maps" data-hi="Google Maps पर लोकेशन खोलें">Open Exact Location in Maps</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; justify-content: center; gap: 12px;">
+          <button onclick="openGeneralWhatsApp()" class="btn btn-whatsapp" style="justify-content: center; font-size: 0.98rem;">
+            <i class="fa-brands fa-whatsapp"></i> <span data-en="Chat on WhatsApp" data-hi="व्हाट्सएप पर बात करें">Chat on WhatsApp</span>
+          </button>
+          <a href="tel:+918577870070" class="btn btn-primary" style="justify-content: center; font-size: 0.98rem;">
+            <i class="fa-solid fa-phone"></i> <span data-en="Call Now (+91 8577870070)" data-hi="अभी कॉल करें (+91 8577870070)">Call Now (+91 8577870070)</span>
+          </a>
+          <a href="https://maps.app.goo.gl/ZTDE8Rvbm4ZsNpEd8" target="_blank" rel="noopener noreferrer" class="btn btn-gold" style="justify-content: center; font-size: 0.98rem;">
+            <i class="fa-solid fa-map-location-dot"></i> <span data-en="Get Directions (Google Maps)" data-hi="रास्ता देखें (Google Maps)">Get Directions (Google Maps)</span>
+          </a>
+          <button onclick="copyPhone()" class="btn" style="background: var(--pill-bg); color: var(--text-primary); border: 1px solid var(--subtle-border); justify-content: center;">
+            <i class="fa-solid fa-copy"></i> <span data-en="Copy Phone Number" data-hi="नंबर कॉपी करें">Copy Phone Number</span>
+          </button>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- BOTTOM APP NAVIGATION BAR -->
+  <nav class="bottom-nav">
+    <button class="nav-tab active" id="tab-home" onclick="switchTab('home')">
+      <i class="fa-solid fa-house"></i>
+      <span data-en="Home" data-hi="होम">Home</span>
+    </button>
+    <button class="nav-tab" id="tab-categories" onclick="switchTab('categories')">
+      <i class="fa-solid fa-grid-2 fa-border-all"></i>
+      <span data-en="Categories" data-hi="श्रेणियाँ">Categories</span>
+    </button>
+    <button class="nav-tab" id="tab-catalogue" onclick="switchTab('catalogue')">
+      <i class="fa-solid fa-couch"></i>
+      <span data-en="Catalogue" data-hi="कैटलॉग">Catalogue</span>
+    </button>
+    <button class="nav-tab" id="tab-custom" onclick="switchTab('custom')">
+      <i class="fa-solid fa-compass-drafting"></i>
+      <span data-en="Custom" data-hi="कस्टम">Custom</span>
+    </button>
+    <button class="nav-tab" id="tab-contact" onclick="switchTab('contact')">
+      <i class="fa-solid fa-location-dot"></i>
+      <span data-en="Contact" data-hi="संपर्क">Contact</span>
+    </button>
+  </nav>
+
+  <!-- PRODUCT DETAILS MODAL -->
+  <div class="modal-overlay" id="product-modal">
+    <div class="modal-box">
+      <button class="close-modal" onclick="closeModal('product-modal')"><i class="fa-solid fa-xmark"></i></button>
+      <div id="product-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- ADMIN LOGIN & DASHBOARD MODAL -->
+  <div class="modal-overlay" id="admin-modal">
+    <div class="modal-box">
+      <button class="close-modal" onclick="closeModal('admin-modal')"><i class="fa-solid fa-xmark"></i></button>
+      
+      <!-- Supabase Auth: customer sign-up/sign-in; admin role is granted securely in database -->
+      <div id="admin-login-view">
+        <h3 class="serif-heading" style="font-size: 1.6rem; margin-bottom: 6px; color: var(--accent-blue);"><i class="fa-solid fa-user-lock"></i> Ansari Decor Account</h3>
+        <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 16px;">Create an account or sign in. Product management is available only to the authorized admin.</p>
+        <div class="form-group"><label>Email</label><input type="email" id="auth-email" autocomplete="email" placeholder="you@example.com"></div>
+        <div class="form-group"><label>Password</label><input type="password" id="auth-password" autocomplete="current-password" placeholder="At least 8 characters"></div>
+        <button class="btn btn-primary" style="width:100%; justify-content:center; margin-bottom:10px;" onclick="signInUser()">Sign In</button>
+        <button class="btn btn-gold" style="width:100%; justify-content:center;" onclick="signUpUser()">Create New Account</button>
+        <p id="auth-status" role="status" style="font-size:.82rem; margin-top:12px; color:var(--text-secondary);"></p>
+      </div>
+      <!-- Dashboard View -->
+      <div id="admin-dashboard-view" style="display: none;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-right: 36px;">
+          <h3 class="serif-heading" style="font-size: 1.6rem; color: var(--accent-blue);">Admin Dashboard</h3>
+          <button class="btn btn-sm btn-danger" onclick="logoutAdmin()">Logout</button>
+        </div>
+
+        <!-- Stats -->
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; text-align: center;">
+          <div style="background: var(--bg-color); padding: 12px; border-radius: 12px; border: 1px solid var(--card-border);">
+            <strong style="font-size: 1.35rem;" id="stat-total">0</strong>
+            <div style="font-size: 0.75rem;">Total Products</div>
+          </div>
+          <div style="background: var(--bg-color); padding: 12px; border-radius: 12px; border: 1px solid var(--card-border);">
+            <strong style="font-size: 1.35rem; color: #16A34A;" id="stat-avail">0</strong>
+            <div style="font-size: 0.75rem;">Available</div>
+          </div>
+          <div style="background: var(--bg-color); padding: 12px; border-radius: 12px; border: 1px solid var(--card-border);">
+            <strong style="font-size: 1.35rem;" id="stat-cats">12</strong>
+            <div style="font-size: 0.75rem;">Categories</div>
+          </div>
+        </div>
+
+        <!-- Add Product Form -->
+        <h4 style="margin-bottom: 12px; border-bottom: 1px solid var(--subtle-border); padding-bottom: 6px;">+ Add New Product</h4>
+        <div class="form-group">
+          <label>Product Name (English) *</label>
+          <input type="text" id="p-name-en" placeholder="e.g., Royal Teakwood Sofa Set">
+        </div>
+        <div class="form-group">
+          <label>Product Name (Hindi) *</label>
+          <input type="text" id="p-name-hi" placeholder="उदा., रॉयल सागौन सोफा सेट">
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+          <div class="form-group">
+            <label>Category *</label>
+            <select id="p-cat"></select>
+          </div>
+          <div class="form-group">
+            <label>Price in INR (₹) *</label>
+            <input type="number" id="p-price" placeholder="25000">
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+          <div class="form-group">
+            <label>Availability</label>
+            <select id="p-avail">
+              <option value="Available">Available</option>
+              <option value="Out of Stock">Out of Stock</option>
+              <option value="Contact for Availability">Contact for Availability</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Featured Product?</label>
+            <select id="p-featured">
+              <option value="true">Yes (Featured)</option>
+              <option value="false">No</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Upload Photo from Device OR Paste Image URL</label>
+          <input type="file" id="p-img-file" accept="image/*" onchange="handleImageUpload(event)">
+          <input type="text" id="p-img-url" placeholder="https://... (auto-filled when you upload photo)" style="margin-top: 6px;">
+          <img id="p-img-preview" alt="Preview" style="display:none; width:100%; max-height:160px; object-fit:cover; border-radius:10px; margin-top:10px; border:1px solid var(--subtle-border);">
+        </div>
+        <div class="form-group">
+          <label>Description (English)</label>
+          <textarea id="p-desc-en" rows="2" placeholder="Dimensions, wood material, polish details..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Description (Hindi)</label>
+          <textarea id="p-desc-hi" rows="2" placeholder="लकड़ी की क्वालिटी और साइज की जानकारी..."></textarea>
+        </div>
+        <button class="btn btn-primary" style="width: 100%; justify-content: center; margin-bottom: 20px;" onclick="addProduct()">Save & Publish Product</button>
+
+        <!-- Manage Existing Products -->
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 12px; border-bottom: 1px solid var(--subtle-border); padding-bottom: 6px;">
+          <h4>Manage Catalogue Products</h4>
+          
+        </div>
+        <div id="admin-product-list" style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px;"></div>
+
+        <p id="admin-account-label" style="font-size:.8rem;color:var(--text-secondary);margin-top:8px;"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- STATE & INITIAL DATA ---
+    let currentLang = localStorage.getItem('ad_lang') || 'en';
+    let currentTheme = localStorage.getItem('ad_theme') || 'light';
+    let selectedCategory = 'All';
+    let isAdminLoggedIn = false;
+    let currentAuthUser = null;
+    let supabaseClient = null;
+    let productsChannel = null;
+
+    const WHATSAPP_NUMBER = "918577870070";
+
+    // =========================================================================
+    // SUPABASE CLOUD DATABASE CONFIGURATION (Live Sync Across All Users' Apps)
+    // =========================================================================
+    // Supabase project connected for Ansari Decor. Add the project's publishable key
+    // from Supabase Dashboard > Project Settings > API Keys (never use service_role here).
+    const SUPABASE_URL = "https://myofmtrbqjgxgtzklbop.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_Ko_7-4XTk0cQceI1dH5pIw_PXXFwxxI";
+    const SUPABASE_TABLE = "products";
+
+    function isCloudConfigured() {
+      return !!(window.supabase && SUPABASE_URL.startsWith("https://") &&
+        SUPABASE_ANON_KEY.startsWith("sb_publishable_") && SUPABASE_ANON_KEY.length > 25);
+    }
+    function getSupabase() {
+      if (!isCloudConfigured()) throw new Error('Supabase publishable key is not configured.');
+      if (!supabaseClient) supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+      });
+      return supabaseClient;
+    }
+    function setAuthStatus(message, isError=false) {
+      const el = document.getElementById('auth-status');
+      if (el) { el.textContent = message; el.style.color = isError ? '#DC2626' : 'var(--text-secondary)'; }
+    }
+
+    const categories = [
+      { id: 'All', en: 'All Items', hi: 'सभी आइटम्स', icon: 'fa-border-all', img: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=500&q=80' },
+      { id: 'Sofa Sets', en: 'Sofa Sets', hi: 'सोफा सेट', icon: 'fa-couch', img: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=500&q=80' },
+      { id: 'Beds', en: 'Beds', hi: 'बेड', icon: 'fa-bed', img: 'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=500&q=80' },
+      { id: 'Modular Kitchen', en: 'Modular Kitchen', hi: 'मॉड्यूलर किचन', icon: 'fa-kitchen-set', img: 'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=500&q=80' },
+      { id: 'Wardrobes', en: 'Wardrobes', hi: 'अलमारी', icon: 'fa-door-closed', img: 'https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=500&q=80' },
+      { id: 'Dining Tables', en: 'Dining Tables', hi: 'डाइनिंग टेबल', icon: 'fa-utensils', img: 'https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=500&q=80' },
+      { id: 'TV Units', en: 'TV Units', hi: 'टीवी यूनिट', icon: 'fa-tv', img: 'https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=500&q=80' },
+      { id: 'Dressing Tables', en: 'Dressing Tables', hi: 'ड्रेसिंग टेबल', icon: 'fa-wand-magic-sparkles', img: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=500&q=80' },
+      { id: 'Office Furniture', en: 'Office Furniture', hi: 'ऑफिस फर्नीचर', icon: 'fa-briefcase', img: 'https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=500&q=80' },
+      { id: 'Wooden Furniture', en: 'Doors & Woodwork', hi: 'दरवाजे और लकड़ी', icon: 'fa-door-open', img: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=500&q=80' },
+      { id: 'Interior Work', en: 'Interior & Ceiling', hi: 'इंटीरियर और सीलिंग', icon: 'fa-layer-group', img: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=500&q=80' },
+      { id: 'Custom Furniture', en: 'Custom Orders', hi: 'कस्टम फर्नीचर', icon: 'fa-compass-drafting', img: 'https://images.unsplash.com/photo-1538688525198-9b88f6f53126?auto=format&fit=crop&w=500&q=80' }
+    ];
+
+    const defaultProducts = [
+      {
+        id: 'AD-101',
+        nameEn: 'Royal 7-Seater Velvet Sofa Set',
+        nameHi: 'रॉयल 7-सीटर वेलवेट सोफा सेट',
+        category: 'Sofa Sets',
+        price: 38500,
+        availability: 'Available',
+        featured: true,
+        image: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=85',
+        descEn: 'Solid teakwood frame with 40-density sleepwell foam and stain-resistant royal velvet upholstery.',
+        descHi: 'मजबूत सागौन की लकड़ी का फ्रेम और 40-डेंसिटी फोम के साथ प्रीमियम वेलवेट फिनिश।'
+      },
+      {
+        id: 'AD-102',
+        nameEn: 'L-Shape Corner Lounger Sofa',
+        nameHi: 'एल-शेप कॉर्नर लाउंजर सोफा',
+        category: 'Sofa Sets',
+        price: 34000,
+        availability: 'Available',
+        featured: false,
+        image: 'https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?auto=format&fit=crop&w=800&q=85',
+        descEn: 'Modern L-shaped corner sofa with adjustable headrests and matching center table.',
+        descHi: 'एडजस्टेबल हेडरेस्ट और सेंटर टेबल के साथ आधुनिक एल-शेप कॉर्नर सोफा।'
+      },
+      {
+        id: 'AD-103',
+        nameEn: 'King Size Hydraulic Storage Bed',
+        nameHi: 'किंग साइज हाइड्रोलिक स्टोरेज बेड',
+        category: 'Beds',
+        price: 32000,
+        availability: 'Available',
+        featured: true,
+        image: 'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=800&q=85',
+        descEn: '6x6 ft King size bed with heavy-duty hydraulic lift storage and quilted luxury headboard.',
+        descHi: '6x6 फीट किंग साइज बेड, हैवी हाइड्रोलिक स्टोरेज और कुशन हेडबोर्ड के साथ।'
+      },
+      {
+        id: 'AD-104',
+        nameEn: 'Teakwood Carved Poster Bed',
+        nameHi: 'सागौन नक्काशीदार महाराजा बेड',
+        category: 'Beds',
+        price: 45000,
+        availability: 'Contact for Availability',
+        featured: false,
+        image: 'https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=800&q=85',
+        descEn: '100% pure Sagwan (Teak) wood double bed with hand-carved headboard and walnut melamine polish.',
+        descHi: '100% शुद्ध सागौन की लकड़ी से बना नक्काशीदार डबल बेड और वॉलनट पॉलिश।'
+      },
+      {
+        id: 'AD-105',
+        nameEn: 'Acrylic Finish Modular Kitchen',
+        nameHi: 'एक्रिलिक फिनिश मॉड्यूलर किचन',
+        category: 'Modular Kitchen',
+        price: 85000,
+        availability: 'Contact for Availability',
+        featured: true,
+        image: 'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=800&q=85',
+        descEn: 'Custom L-shaped modular kitchen with soft-close Hettich channels, tandem boxes & waterproof BWP ply.',
+        descHi: 'वॉटरप्रूफ प्लाई और सॉफ्ट-क्लोज चैनलों के साथ कस्टम मॉड्यूलर किचन डिजाइन।'
+      },
+      {
+        id: 'AD-106',
+        nameEn: 'Sliding 3-Door Modern Wardrobe',
+        nameHi: 'स्लाइडिंग 3-डोर मॉडर्न अलमारी',
+        category: 'Wardrobes',
+        price: 28500,
+        availability: 'Available',
+        featured: true,
+        image: 'https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=800&q=85',
+        descEn: 'Space-saving sliding door wardrobe with full-length dressing mirror, drawers, and secret locker.',
+        descHi: 'फुल-लेंथ मिरर, दराज और इन-बिल्ट लॉकर के साथ आधुनिक स्लाइडिंग अलमारी।'
+      },
+      {
+        id: 'AD-107',
+        nameEn: '6-Seater Marble Top Dining Set',
+        nameHi: '6-सीटर मार्बल टॉप डाइनिंग सेट',
+        category: 'Dining Tables',
+        price: 36000,
+        availability: 'Available',
+        featured: false,
+        image: 'https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=800&q=85',
+        descEn: 'Italian-style composite marble dining table with 6 cushioned solid wood chairs.',
+        descHi: '6 कुशन वाली मजबूत लकड़ी की कुर्सियों के साथ प्रीमियम मार्बल टॉप डाइनिंग टेबल।'
+      },
+      {
+        id: 'AD-108',
+        nameEn: 'Luxury LED Wall TV Unit Panel',
+        nameHi: 'लक्ज़री LED वॉल टीवी यूनिट पैनल',
+        category: 'TV Units',
+        price: 18500,
+        availability: 'Available',
+        featured: false,
+        image: 'https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=800&q=85',
+        descEn: 'Wall-mounted designer TV console with warm LED backlighting, fluted louvers & floating drawers.',
+        descHi: 'वार्म LED लाइटिंग, फ्लूटेड पैनल और फ्लोटिंग दराजों के साथ मॉडर्न टीवी यूनिट।'
+      },
+      {
+        id: 'AD-109',
+        nameEn: 'Hollywood Mirror Dressing Table',
+        nameHi: 'LED मिरर ड्रेसिंग टेबल',
+        category: 'Dressing Tables',
+        price: 12500,
+        availability: 'Available',
+        featured: false,
+        image: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=800&q=85',
+        descEn: 'Sleek dressing table with storage shelves behind mirror, bangle holder, and cushioned stool.',
+        descHi: 'मिरर के पीछे स्टोरेज शेल्फ, बैंगल होल्डर और स्टूल के साथ शानदार ड्रेसिंग टेबल।'
+      },
+      {
+        id: 'AD-110',
+        nameEn: 'Executive Boss Office Desk',
+        nameHi: 'एग्जीक्यूटिव बॉस ऑफिस टेबल',
+        category: 'Office Furniture',
+        price: 22000,
+        availability: 'Available',
+        featured: false,
+        image: 'https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=800&q=85',
+        descEn: '6x3 ft executive office desk with side credenza storage, wire manager, and lockable drawers.',
+        descHi: 'साइड स्टोरेज, वायर मैनेजर और लॉक दराजों के साथ 6x3 फीट बॉस ऑफिस टेबल।'
+      },
+      {
+        id: 'AD-111',
+        nameEn: 'Carved Teakwood Main Entrance Door',
+        nameHi: 'सागौन नक्काशीदार मेन दरवाजा',
+        category: 'Wooden Furniture',
+        price: 24000,
+        availability: 'Contact for Availability',
+        featured: false,
+        image: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=85',
+        descEn: 'Heavy solid teakwood main door with 3D CNC carving and weather-resistant PU glossy finish.',
+        descHi: '3D नक्काशी और वाटर-रेसिस्टेंट PU पॉलिश के साथ ठोस सागौन की लकड़ी का मेन दरवाजा।'
+      },
+      {
+        id: 'AD-112',
+        nameEn: 'Complete Living Room False Ceiling & Paneling',
+        nameHi: 'लिविंग रूम फाल्स सीलिंग और वॉल पैनलिंग',
+        category: 'Interior Work',
+        price: 55000,
+        availability: 'Contact for Availability',
+        featured: false,
+        image: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80',
+        descEn: 'Complete interior package including wooden ceiling rafters, cove LED lights & WPC wall panels.',
+        descHi: 'वुडन सीलिंग राफ्टर्स, कोव LED लाइट्स और WPC वॉल पैनल्स के साथ संपूर्ण इंटीरियर पैकेज।'
+      }
+    ];
+
+    let products = JSON.parse(localStorage.getItem('ad_products')) || defaultProducts;
+
+    // --- INITIALIZATION ---
+    window.onload = async () => {
+      setTimeout(() => document.getElementById('splash-screen').classList.add('hidden'), 900);
+      applyTheme(); applyLanguage(); renderHomeSections(); renderCategories(); renderProducts(); populateAdminCategorySelect();
+      if (isCloudConfigured()) {
+        try {
+          const sb = getSupabase();
+          const { data: { session } } = await sb.auth.getSession();
+          await handleAuthSession(session);
+          sb.auth.onAuthStateChange((_event, sessionNow) => { handleAuthSession(sessionNow); });
+          await loadProductsFromCloud();
+          subscribeToProductChanges();
+        } catch (err) { console.error('Supabase initialization:', err); }
+      } else {
+        setTimeout(() => { if (!isCloudConfigured()) console.warn('Add Supabase publishable key to enable online accounts and live catalogue.'); }, 0);
+      }
+    };
+
+    async function handleAuthSession(session) {
+      currentAuthUser = session?.user || null;
+      isAdminLoggedIn = !!(currentAuthUser?.app_metadata?.role === 'admin');
+      const loginView = document.getElementById('admin-login-view');
+      const dashboard = document.getElementById('admin-dashboard-view');
+      if (!loginView || !dashboard) return;
+      if (isAdminLoggedIn) {
+        loginView.style.display = 'none'; dashboard.style.display = 'block';
+        const label = document.getElementById('admin-account-label');
+        if (label) label.textContent = `Signed in as ${currentAuthUser.email}`;
+        updateAdminStats(); renderAdminProductList();
+      } else {
+        loginView.style.display = 'block'; dashboard.style.display = 'none';
+        if (currentAuthUser) setAuthStatus(`Signed in as ${currentAuthUser.email}. Customer account: admin tools are not enabled.`);
+      }
+    }
+
+    async function signUpUser() {
+      try {
+        const email = document.getElementById('auth-email').value.trim();
+        const password = document.getElementById('auth-password').value;
+        if (!email || password.length < 8) return setAuthStatus('Enter a valid email and password of at least 8 characters.', true);
+        const { data, error } = await getSupabase().auth.signUp({ email, password });
+        if (error) throw error;
+        setAuthStatus(data.session ? 'Account created and signed in.' : 'Account created. Check your email to confirm, then sign in.');
+      } catch (e) { setAuthStatus(e.message || 'Sign up failed.', true); }
+    }
+
+    async function signInUser() {
+      try {
+        const email = document.getElementById('auth-email').value.trim();
+        const password = document.getElementById('auth-password').value;
+        const { data, error } = await getSupabase().auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        await handleAuthSession(data.session);
+        if (data.user?.app_metadata?.role === 'admin') setAuthStatus('Admin login successful.');
+        else setAuthStatus('Login successful. Your account has customer access.');
+      } catch (e) { setAuthStatus(e.message || 'Sign in failed.', true); }
+    }
+
+    async function loadProductsFromCloud() {
+      try {
+        const { data, error } = await getSupabase().from(SUPABASE_TABLE).select('*').order('created_at', { ascending: false });
+        if (error) throw error;
+        products = (data || []).map(r => ({
+          id:r.id, nameEn:r.name_en, nameHi:r.name_hi, category:r.category, price:Number(r.price),
+          availability:r.availability, featured:Boolean(r.featured), image:r.image,
+          descEn:r.desc_en, descHi:r.desc_hi
+        }));
+        localStorage.setItem('ad_products', JSON.stringify(products));
+        refreshAllViews();
+      } catch (err) { console.error('Could not load cloud catalogue:', err); }
+    }
+
+    function subscribeToProductChanges() {
+      if (productsChannel) return;
+      productsChannel = getSupabase().channel('ansari-decor-products-live')
+        .on('postgres_changes', { event: '*', schema: 'public', table: SUPABASE_TABLE }, () => loadProductsFromCloud())
+        .subscribe();
+    }
+
+    async function logoutAdmin() {
+      try { const { error } = await getSupabase().auth.signOut(); if (error) throw error; }
+      catch (e) { alert(e.message || 'Logout failed.'); }
+      isAdminLoggedIn = false; currentAuthUser = null;
+      document.getElementById('admin-login-view').style.display = 'block';
+      document.getElementById('admin-dashboard-view').style.display = 'none';
+      closeModal('admin-modal');
+    }
+
+    // --- APP TAB NAVIGATION ---
+    function switchTab(tabName) {
+      document.querySelectorAll('.app-view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+
+      const targetView = document.getElementById('view-' + tabName);
+      const targetTab = document.getElementById('tab-' + tabName);
+      if (targetView) targetView.classList.add('active');
+      if (targetTab) targetTab.classList.add('active');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openCategoryInCatalogue(catId) {
+      selectedCategory = catId;
+      renderCategories();
+      renderProducts();
+      switchTab('catalogue');
+    }
+
+    // --- THEME LOGIC ---
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', currentTheme);
+      const icon = document.getElementById('theme-icon');
+      icon.className = currentTheme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+    }
+
+    function toggleTheme() {
+      currentTheme = currentTheme === 'light' ? 'dark' : 'light';
+      localStorage.setItem('ad_theme', currentTheme);
+      applyTheme();
+    }
+
+    // --- LANGUAGE LOGIC ---
+    function applyLanguage() {
+      document.getElementById('lang-label').innerText = currentLang === 'en' ? 'हिंदी' : 'English';
+      document.querySelectorAll('[data-en]').forEach(el => {
+        el.innerText = el.getAttribute(`data-${currentLang}`);
+      });
+      document.getElementById('search-input').placeholder = currentLang === 'en' 
+        ? 'Search sofa, bed, kitchen, door...' 
+        : 'सोफा, बेड, किचन, दरवाजा खोजें...';
+      renderHomeSections();
+      renderCategories();
+      renderProducts();
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'hi' : 'en';
+      localStorage.setItem('ad_lang', currentLang);
+      applyLanguage();
+    }
+
+    // --- RENDER HOME SECTIONS ---
+    function renderHomeSections() {
+      // 1. Quick 8 Category Icons on Home
+      const quickContainer = document.getElementById('home-quick-cats');
+      quickContainer.innerHTML = categories.slice(1, 9).map(cat => `
+        <div class="quick-cat-card" onclick="openCategoryInCatalogue('${cat.id}')">
+          <div class="quick-cat-icon"><i class="fa-solid ${cat.icon}"></i></div>
+          <span>${currentLang === 'en' ? cat.en : cat.hi}</span>
+        </div>
+      `).join('');
+
+      // 2. Featured Products on Home
+      const featuredItems = products.filter(p => p.featured).slice(0, 4);
+      const displayItems = featuredItems.length > 0 ? featuredItems : products.slice(0, 4);
+      document.getElementById('home-featured-grid').innerHTML = displayItems.map(p => createProductCardHTML(p)).join('');
+    }
+
+    // --- RENDER CATEGORIES (TAB 2 & PILLS) ---
+    function renderCategories() {
+      // Pills in Catalogue
+      const pillContainer = document.getElementById('category-list');
+      pillContainer.innerHTML = categories.map(cat => `
+        <div class="cat-pill ${selectedCategory === cat.id ? 'active' : ''}" onclick="selectCategory('${cat.id}')">
+          ${currentLang === 'en' ? cat.en : cat.hi}
+        </div>
+      `).join('');
+
+      // Full Category Cards in Categories Tab
+      const fullCards = document.getElementById('full-category-cards');
+      fullCards.innerHTML = categories.filter(c => c.id !== 'All').map(cat => {
+        const count = products.filter(p => p.category === cat.id).length;
+        return `
+          <div class="full-cat-card" onclick="openCategoryInCatalogue('${cat.id}')">
+            <img src="${cat.img}" alt="${cat.en}">
+            <div class="full-cat-info">
+              <h4>${currentLang === 'en' ? cat.en : cat.hi}</h4>
+              <small>${count} ${currentLang === 'en' ? 'Designs' : 'डिज़ाइन'}</small>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(catId) {
+      selectedCategory = catId;
+      renderCategories();
+      renderProducts();
+    }
+
+    // --- RENDER PRODUCTS ---
+    function formatINR(num) {
+      return '₹' + Number(num).toLocaleString('en-IN');
+    }
+
+    function getAvailabilityBadge(status) {
+      if (status === 'Available') {
+        return `<span class="badge-stock stock-available">${currentLang === 'en' ? 'Available' : 'उपलब्ध'}</span>`;
+      } else if (status === 'Out of Stock') {
+        return `<span class="badge-stock stock-out">${currentLang === 'en' ? 'Out of Stock' : 'स्टॉक में नहीं'}</span>`;
+      } else {
+        return `<span class="badge-stock stock-contact">${currentLang === 'en' ? 'On Order' : 'ऑर्डर पर उपलब्ध'}</span>`;
+      }
+    }
+
+    function createProductCardHTML(p) {
+      const title = currentLang === 'en' ? p.nameEn : p.nameHi;
+      return `
+        <div class="product-card">
+          <div class="card-img-wrap" onclick="openProductDetails('${p.id}')" style="cursor:pointer;">
+            <img src="${p.image}" alt="${title}" onerror="this.src='https://via.placeholder.com/400x300?text=Ansari+Decor'">
+            ${p.featured ? `<span class="badge-featured">${currentLang === 'en' ? '★ Featured' : '★ खास'}</span>` : ''}
+            ${getAvailabilityBadge(p.availability)}
+          </div>
+          <div class="card-body">
+            <div class="card-cat">${p.category}</div>
+            <div class="card-title">${title}</div>
+            <div class="card-price">${formatINR(p.price)}</div>
+            <div class="card-actions">
+              <button class="btn btn-sm btn-primary" onclick="openProductDetails('${p.id}')">
+                ${currentLang === 'en' ? 'Details' : 'विवरण'}
+              </button>
+              <button class="btn btn-sm btn-whatsapp" onclick="enquireWhatsApp('${p.id}')">
+                <i class="fa-brands fa-whatsapp"></i> ${currentLang === 'en' ? 'Enquire' : 'पूछताछ'}
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderProducts() {
+      const query = document.getElementById('search-input').value.toLowerCase();
+      const sort = document.getElementById('sort-select').value;
+
+      let filtered = products.filter(p => {
+        const matchesCat = selectedCategory === 'All' || p.category === selectedCategory;
+        const matchesSearch = p.nameEn.toLowerCase().includes(query) || 
+                              p.nameHi.toLowerCase().includes(query) || 
+                              p.category.toLowerCase().includes(query);
+        const matchesFeatured = sort === 'featured' ? p.featured : true;
+        return matchesCat && matchesSearch && matchesFeatured;
+      });
+
+      if (sort === 'price-low') filtered.sort((a, b) => a.price - b.price);
+      if (sort === 'price-high') filtered.sort((a, b) => b.price - a.price);
+
+      const grid = document.getElementById('product-grid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p style="grid-column: 1/-1; text-align:center; padding: 30px; color: var(--text-secondary);">
+          ${currentLang === 'en' ? 'No items found in this category.' : 'इस श्रेणी में कोई आइटम नहीं मिला।'}
+        </p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => createProductCardHTML(p)).join('');
+    }
+
+    // --- PRODUCT DETAILS & WHATSAPP ---
+    function openProductDetails(id) {
+      const p = products.find(item => item.id === id);
+      if (!p) return;
+
+      const title = currentLang === 'en' ? p.nameEn : p.nameHi;
+      const desc = currentLang === 'en' ? p.descEn : p.descHi;
+
+      document.getElementById('product-modal-content').innerHTML = `
+        <img src="${p.image}" style="width:100%; height:260px; object-fit:cover; border-radius:14px; margin-bottom:14px;" onerror="this.src='https://via.placeholder.com/400x300?text=Ansari+Decor'">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <span style="color:#B48A1E; font-weight:700; font-size:0.82rem; text-transform:uppercase;">${p.category} • ID: ${p.id}</span>
+          ${getAvailabilityBadge(p.availability).replace('position: absolute; bottom: 10px; right: 10px;', '')}
+        </div>
+        <h2 class="serif-heading" style="font-size:1.7rem; margin-bottom:6px;">${title}</h2>
+        <div style="font-size:1.45rem; font-weight:800; color:var(--accent-blue); margin-bottom:12px;">${formatINR(p.price)}</div>
+        <p style="color:var(--text-secondary); margin-bottom:20px; line-height:1.6;">${desc}</p>
+        <button class="btn btn-whatsapp" style="width:100%; justify-content:center; font-size:1rem;" onclick="enquireWhatsApp('${p.id}')">
+          <i class="fa-brands fa-whatsapp"></i> ${currentLang === 'en' ? 'Enquire on WhatsApp' : 'व्हाट्सएप पर पूछताछ करें'}
+        </button>
+      `;
+      document.getElementById('product-modal').classList.add('open');
+    }
+
+    function enquireWhatsApp(id) {
+      const p = products.find(item => item.id === id);
+      if (!p) return;
+      const productName = currentLang === 'en' ? p.nameEn : p.nameHi;
+      const priceStr = formatINR(p.price);
+
+      const message = currentLang === 'en'
+        ? `Hello Ansari Decor, I am interested in this product:
+Product: ${productName}
+ID: ${p.id}
+Price: ${priceStr}
+Please share more details.`
+        : `नमस्ते Ansari Decor, मुझे आपका यह Product पसंद आया है:
+Product: ${productName}
+ID: ${p.id}
+Price: ${priceStr}
+कृपया इसकी अधिक जानकारी दें।`;
+
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank');
+    }
+
+    function sendCustomEnquiry() {
+      const name = document.getElementById('cust-name').value.trim() || 'Customer';
+      const type = document.getElementById('cust-type').value;
+      const details = document.getElementById('cust-details').value.trim();
+
+      if (!details) {
+        alert(currentLang === 'en' ? "Please enter your size or requirement details." : "कृपया साइज या काम की जानकारी लिखें।");
+        return;
+      }
+
+      const msg = `Hello Ansari Decor, I have a Custom Order Enquiry:
+Name: ${name}
+Category: ${type}
+Details: ${details}`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function openGeneralWhatsApp() {
+      const msg = currentLang === 'en'
+        ? "Hello Ansari Decor, I would like to enquire about your furniture and interior services."
+        : "नमस्ते Ansari Decor, मुझे आपके फर्नीचर और इंटीरियर वर्क के बारे में जानकारी चाहिए।";
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function copyPhone() {
+      navigator.clipboard.writeText("+91 8577870070");
+      alert(currentLang === 'en' ? "Number copied: +91 8577870070" : "नंबर कॉपी हो गया: +91 8577870070");
+    }
+
+    // --- ADMIN PANEL LOGIC ---
+    function openAdminModal() {
+      document.getElementById('admin-modal').classList.add('open');
+      if (isAdminLoggedIn) showDashboard();
+    }
+
+    async function loginAdmin() { await signInUser(); }
+
+    function showDashboard() {
+      document.getElementById('admin-login-view').style.display = 'none';
+      document.getElementById('admin-dashboard-view').style.display = 'block';
+      updateAdminStats();
+      renderAdminProductList();
+    }
+
+    function populateAdminCategorySelect() {
+      const sel = document.getElementById('p-cat');
+      sel.innerHTML = categories
+        .filter(c => c.id !== 'All')
+        .map(c => `<option value="${c.id}">${c.en} (${c.hi})</option>`)
+        .join('');
+    }
+
+    function handleImageUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onerror = function() {
+        alert("Could not read image file. Please try another photo or paste an image URL.");
+      };
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onerror = function() {
+          // Fallback if browser cannot decode format via Image element
+          document.getElementById('p-img-url').value = e.target.result;
+          const preview = document.getElementById('p-img-preview');
+          preview.src = e.target.result;
+          preview.style.display = 'block';
+        };
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxWidth = 640;
+          let width = img.width || 640;
+          let height = img.height || 480;
+          if (width > maxWidth) {
+            height = Math.max(1, Math.round((height * maxWidth) / width));
+            width = maxWidth;
+          }
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, width, height);
+          ctx.drawImage(img, 0, 0, width, height);
+
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.65);
+          document.getElementById('p-img-url').value = compressedDataUrl;
+          const preview = document.getElementById('p-img-preview');
+          preview.src = compressedDataUrl;
+          preview.style.display = 'block';
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function addProduct() {
+      if (!isAdminLoggedIn || !currentAuthUser) return alert('Please sign in with the authorized admin account.');
+      const nameEn=document.getElementById('p-name-en').value.trim();
+      const nameHi=document.getElementById('p-name-hi').value.trim();
+      const category=document.getElementById('p-cat').value;
+      const price=Number(document.getElementById('p-price').value);
+      const availability=document.getElementById('p-avail').value;
+      const featured=document.getElementById('p-featured').value==='true';
+      let image=document.getElementById('p-img-url').value.trim() || 'https://images.unsplash.com/photo-1538688525198-9b88f6f53126?auto=format&fit=crop&w=800&q=80';
+      const descEn=document.getElementById('p-desc-en').value.trim() || 'Premium furniture by Ansari Decor.';
+      const descHi=document.getElementById('p-desc-hi').value.trim() || 'अंसारी डेकोर द्वारा निर्मित प्रीमियम फर्नीचर।';
+      if (!nameEn || !nameHi || price<=0) return alert('Please fill English Name, Hindi Name, and a valid Price.');
+      try {
+        const sb=getSupabase();
+        if (image.startsWith('data:image/')) {
+          const blob=await (await fetch(image)).blob();
+          const ext=(blob.type.split('/')[1] || 'jpg').replace('jpeg','jpg');
+          const path=`${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+          const { error: uploadError }=await sb.storage.from('product-images').upload(path, blob, { contentType:blob.type, upsert:false });
+          if (uploadError) throw uploadError;
+          image=sb.storage.from('product-images').getPublicUrl(path).data.publicUrl;
+        }
+        const row={ id:'AD-'+Date.now(), name_en:nameEn, name_hi:nameHi, category, price, availability, featured, image, desc_en:descEn, desc_hi:descHi };
+        const { error }=await sb.from(SUPABASE_TABLE).insert(row);
+        if (error) throw error;
+        document.getElementById('p-name-en').value=''; document.getElementById('p-name-hi').value='';
+        document.getElementById('p-price').value=''; document.getElementById('p-img-url').value='';
+        document.getElementById('p-img-file').value=''; document.getElementById('p-img-preview').style.display='none';
+        document.getElementById('p-desc-en').value=''; document.getElementById('p-desc-hi').value='';
+        await loadProductsFromCloud();
+        alert('Product published LIVE. It will appear in all users’ apps.');
+      } catch(err) { console.error(err); alert('Could not publish product: '+(err.message || 'Check Supabase setup and admin access.')); }
+    }
+
+    async function deleteProduct(id) {
+      if (!isAdminLoggedIn) return alert('Admin access required.');
+      if (!confirm('Delete this product?')) return;
+      try {
+        const { error }=await getSupabase().from(SUPABASE_TABLE).delete().eq('id', id);
+        if (error) throw error;
+        await loadProductsFromCloud();
+      } catch(err) { alert('Could not delete product: '+(err.message || 'Check admin access.')); }
+    }
+
+    function resetDefaultProducts() {
+      alert('Sample restore is disabled for the live shared catalogue.'); return;
+      if (!confirm("Restore all 12 sample products? Your custom items will be replaced.")) return;
+      products = [...defaultProducts];
+      saveProducts();
+      refreshAllViews();
+    }
+
+    function refreshAllViews() {
+      updateAdminStats();
+      renderAdminProductList();
+      renderHomeSections();
+      renderCategories();
+      renderProducts();
+    }
+
+    function saveProducts() {
+      try {
+        localStorage.setItem('ad_products', JSON.stringify(products));
+        return true;
+      } catch (err) {
+        // Try removing oldest non-featured sample items to free space
+        while (products.length > 1) {
+          products.pop();
+          try {
+            localStorage.setItem('ad_products', JSON.stringify(products));
+            alert("Older items were removed to free browser space so your new product could be saved.");
+            return true;
+          } catch (e2) {}
+        }
+        alert("Browser storage is full! Please use an image link (URL) instead of uploading a photo.");
+        return false;
+      }
+    }
+
+    function updateAdminStats() {
+      document.getElementById('stat-total').innerText = products.length;
+      document.getElementById('stat-avail').innerText = products.filter(p => p.availability === 'Available').length;
+    }
+
+    function renderAdminProductList() {
+      const list = document.getElementById('admin-product-list');
+      list.innerHTML = products.map(p => `
+        <div style="display:flex; justify-content:space-between; align-items:center; background:var(--bg-color); padding:10px; border-radius:10px; border:1px solid var(--subtle-border);">
+          <div>
+            <strong>${p.nameEn}</strong> <small style="color:var(--accent-blue);">(${formatINR(p.price)})</small>
+            <div style="font-size:0.75rem; color:var(--text-secondary);">${p.category} • ${p.availability}</div>
+          </div>
+          <button class="btn btn-sm btn-danger" onclick="deleteProduct('${p.id}')"><i class="fa-solid fa-trash"></i></button>
+        </div>
+      `).join('');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+  </script>
+</body>
+</html>
